@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chart Signal Scanner</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Chart Scanner">
+</head>
+<body>
+  <header>
+    <h1>Chart Signal Scanner</h1>
+    <p>Upload a CSV with columns: Date,Open,High,Low,Close,Volume (headers required).</p>
+  </header>
+
+  <section class="controls">
+    <div class="control">
+      <label for="fileInput">Load CSV</label>
+      <input id="fileInput" type="file" accept=".csv" />
+    </div>
+
+    <div class="control">
+      <label for="strategy">Strategy</label>
+      <select id="strategy">
+        <option value="sma">SMA Crossover (20/50)</option>
+        <option value="rsi">RSI (14)</option>
+        <option value="macd">MACD (12,26,9)</option>
+      </select>
+    </div>
+
+    <div class="control" id="smaParams">
+      <label>Short / Long SMA</label>
+      <input id="smaShort" type="number" value="20" min="2" />
+      <input id="smaLong" type="number" value="50" min="3" />
+    </div>
+
+    <div class="control" id="rsiParams" style="display:none;">
+      <label>RSI Length / OB / OS</label>
+      <input id="rsiLen" type="number" value="14" min="2" />
+      <input id="rsiOb" type="number" value="70" min="50" max="100" />
+      <input id="rsiOs" type="number" value="30" min="0" max="50" />
+    </div>
+
+    <div class="control" id="macdParams" style="display:none;">
+      <label>MACD Fast / Slow / Signal</label>
+      <input id="macdFast" type="number" value="12" min="2" />
+      <input id="macdSlow" type="number" value="26" min="3" />
+      <input id="macdSig" type="number" value="9" min="2" />
+    </div>
+
+    <button id="analyzeBtn">Analyze</button>
+  </section>
+
+  <section class="summary">
+    <h2>Latest Signal</h2>
+    <div id="signalBox">—</div>
+    <div id="explainBox">Upload data and click Analyze.</div>
+  </section>
+
+  <section class="chart">
+    <canvas id="chartCanvas" width="900" height="420"></canvas>
+  </section>
+
+  <section class="notes">
+    <details>
+      <summary>How signals are generated</summary>
+      <ul>
+        <li><strong>SMA Crossover:</strong> Buy when short SMA crosses above long SMA; Sell when it crosses below.</li>
+        <li><strong>RSI:</strong> Buy if RSI &lt; oversold; Sell if RSI &gt; overbought. If in middle, Hold.</li>
+        <li><strong>MACD:</strong> Buy when MACD crosses above its signal line; Sell when it crosses below.</li>
+      </ul>
+      <p><em>Educational use only. Not financial advice. Past performance is not indicative of future results.</em></p>
+    </details>
+  </section>
+
+  <footer>
+    <small>Offline, client‑side tool. Add to iPhone Home Screen for quick access.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
